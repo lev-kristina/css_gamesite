@@ -841,3 +841,137 @@
     background-color: color-mix(in oklab, var(--color-accent) 85%, var(--color-text));
   }
 }
+
+@layer base {
+  :root {
+    --control-size: 1.25em;
+    --control-mark: 0.6em;
+  }
+}
+
+@layer components {
+  .feedbackform fieldset {
+    display: grid;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding-block: var(--space-2xs) var(--space-xs);
+    padding-inline: var(--space-s);
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-s);
+  }
+  
+  .feedbackform legend {
+    padding-inline: var(--space-2xs);
+  }
+  
+  .feedbackform p:has(input[type="checkbox"]) {
+    display: flex;
+  }
+  
+  .feedbackform label:has(input:is([type="checkbox"], [type="radio"])) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: var(--field-size);
+    cursor: pointer;
+  }
+  
+  .feedbackform input:is([type="checkbox"], [type="radio"]) {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: var(--control-size);
+    block-size: var(--control-size);
+    margin: 0;
+    padding: 2px;
+    border: 2px solid var(--field-border);
+    border-radius: var(--radius-s);
+    background-color: var(--field-bg);
+  }
+  
+  .feedbackform input[type="radio"] {
+    border-radius: 50%;
+  }
+  
+  .feedbackform input:is([type="checkbox"], [type="radio"])::before {
+    content: "";
+    inline-size: var(--control-mark);
+    block-size: var(--control-mark);
+    background-color: var(--color-bg);
+    scale: 0;
+  }
+  
+  .feedbackform input[type="checkbox"]:not([role="switch"])::before {
+    clip-path: polygon(14% 44%, 0 60%, 40% 100%, 100% 18%, 86% 4%, 38% 70%);
+  }
+  
+  .feedbackform input[type="radio"]::before {
+    border-radius: 50%;
+  }
+  
+  .feedbackform input:is([type="checkbox"], [type="radio"]):checked {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+  }
+  
+  .feedbackform input:is([type="checkbox"], [type="radio"]):checked::before {
+    scale: 1;
+  }
+  
+  .feedbackform input[type="checkbox"]:indeterminate {
+    border-color: var(--color-accent);
+  }
+  
+  .feedbackform input:is([type="checkbox"], [type="radio"]):focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+  
+  .feedbackform input:is([type="checkbox"], [type="radio"]):disabled {
+    border-color: color-mix(in oklab, var(--field-border) 45%, transparent);
+    cursor: not-allowed;
+  }
+  
+  .feedbackform input[type="checkbox"][role="switch"] {
+    inline-size: calc(var(--control-size) * 2);
+    border-radius: var(--control-size);
+    place-content: center start;
+  }
+  
+  .feedbackform input[type="checkbox"][role="switch"]::before {
+    inline-size: calc(var(--control-size) - 8px);
+    block-size: calc(var(--control-size) - 8px);
+    border-radius: 50%;
+    clip-path: none;
+    background-color: var(--field-border);
+    scale: 1;
+  }
+  
+  .feedbackform input[type="checkbox"][role="switch"]:checked {
+    place-content: center end;
+  }
+  
+  .feedbackform input[type="checkbox"][role="switch"]:checked::before {
+    background-color: var(--color-bg);
+  }
+  
+  .feedbackform label:has(input:checked) {
+    font-weight: 700;
+  }
+  
+  @media (forced-colors: active) {
+    .feedbackform input:is([type="checkbox"], [type="radio"]) {
+      appearance: auto;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
+    --accent-active: color-mix(in oklab, var(--color-accent) 64%, var(--color-text));
+    --state-surface: color-mix(in oklab, var(--color-accent) 12%, transparent);
+    --state-off: color-mix(in oklab, var(--color-text) 70%, transparent);
+  }
+}
