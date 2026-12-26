@@ -975,3 +975,244 @@
     --state-off: color-mix(in oklab, var(--color-text) 70%, transparent);
   }
 }
+
+@layer components {
+  .menu__link {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+  
+  .feedbackform p:focus-within label {
+    color: var(--color-accent);
+  } 
+  
+  @media (hover: hover) {
+    .menu__link:hover,
+    main a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+    
+    .to-top:hover {
+      background-color: var(--accent-hover);
+    }
+    
+    summary:hover {
+      color: var(--color-accent);
+    }
+  }
+  
+  .menu__link:active, 
+  main a:active {
+    color: var(--accent-active);
+  }
+    
+  .to-top:active {
+    background-color: var(--accent-active);
+  }
+  
+  .feedbackform button:active {
+    background-color: var(--accent-active);
+  }
+  
+  main a:visited {
+    color: color-mix(in oklab, var(--color-accent) 55%, var(--color-text));
+  }
+  
+  .menu__link[aria-current="page"] {
+    color: var(--color-text);
+    background-color: var(--state-surface);
+    border-radius: var(--radius-s);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  
+  main :target {
+    outline: var(--ring-width) dashed var(--color-accent);
+    outline-offset: var(--space-2xs);
+  }
+  
+  .feedbackform button[aria-disabled="true"] {
+    color: var(--state-off);
+    border-color: var(--state-off);
+    background-color: transparent;
+    cursor: not-allowed;
+  }
+  
+  @media (hover: hover) {
+    .feedbackform button[aria-disabled="true"]:hover {
+      background-color: transparent;
+    }
+  }
+  
+  .feedbackform button[aria-disabled="true"]:active {
+    background-color: transparent;
+  }
+  
+  .feedbackform [aria-busy="true"] {
+    cursor: progress;
+  }
+}
+
+@layer base {
+  :root {
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    
+    --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  :where(a, button, summary) {
+    transition: color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out),
+                text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+  
+  .feedbackform :is(input, select, textarea) {
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+    }
+    
+    .feedbackform input:is([type="checkbox"], [type="radio"])::before {
+      transition: scale var(--dur-fast) var(--ease-out);
+    }
+    
+    .feedbackform input[type="checkbox"][role="switch"]::before {
+      translate: 0;
+      transition: translate var(--dur-base) var(--ease-out),
+                  background-color var(--dur-fast) var(--ease-out);
+    }
+    
+    .feedbackform input[type="checkbox"][role="switch"]:checked {
+      place-content: center start;
+    }
+    
+    .feedbackform input[type="checkbox"][role="switch"]:checked::before {
+      translate: var(--control-size);
+    }
+    
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+    
+  details[open] > :not(summary) {
+    animation: reveal var(--dur-base) var(--ease-out);
+  } 
+}
+  
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms;
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+    
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+@layer components {
+  @media (max-width: 30rem) {
+    header {
+      gap: var(--space-xs);
+    }
+
+    .menu__list {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+@layer components {
+  .menu__link,
+  header a:not(.visually-hidden),
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+
+  .visually-hidden:focus-visible {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    padding-inline: var(--space-s);
+  }
+}
+
+@layer components {
+  .feedback {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+  }
+
+  .feedback figure {
+    inline-size: 100%;
+    max-inline-size: min(28rem, 100%);
+    margin-inline: 0;
+  }
+
+  .feedback figure img {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  .feedback figcaption {
+    position: static;
+    inset: auto;
+    inline-size: 100%;
+    margin: 0;
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s);
+    color: var(--color-footer-text);
+    background-color: color-mix(in oklab, var(--shadow-color) 72%, transparent);
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .wardrobe > img {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: min(500px, 100%);
+    block-size: auto;
+    margin-block-start: var(--space-s);
+    object-fit: contain;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  figcaption {
+    background-color: color-mix(in oklab, var(--shadow-color) 92%, transparent);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  main iframe {
+    filter: brightness(0.85) saturate(0.9);
+  }
+}
